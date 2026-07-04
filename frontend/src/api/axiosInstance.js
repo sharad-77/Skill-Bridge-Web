@@ -75,12 +75,8 @@ const getErrorMessage = (error) => {
 };
 
 const getBaseURL = () => {
-  // In development, use proxy
-  if (import.meta.env.DEV) {
-    return "/api";
-  }
-  // In production, use the API URL
-  return import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : "/api";
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3000";
+  return `${apiUrl}/api`;
 };
 
 const axiosInstance = axios.create({
