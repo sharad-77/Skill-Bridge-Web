@@ -48,7 +48,10 @@ export function TooManyRequestsException(message, error = 'Too Many Requests') {
   return new HttpException(body, 429);
 }
 
-export function InternalServerErrorException(message, error = 'Internal Server Error') {
+export function InternalServerErrorException(
+  message,
+  error = 'Internal Server Error'
+) {
   const body = createHttpExceptionBody(message, error, 500);
   return new HttpException(body, 500);
 }

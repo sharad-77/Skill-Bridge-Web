@@ -1,5 +1,10 @@
-import express from "express";
-import { AllProject, joinProject, NewProject, ProjectbyId } from "../controllers/projectcollabController.js";
+import express from 'express';
+import {
+  AllProject,
+  joinProject,
+  NewProject,
+  ProjectbyId,
+} from '../controllers/projectcollabController.js';
 
 // Create a new router object
 const projectCollabRoute = express.Router();
@@ -11,10 +16,10 @@ projectCollabRoute.get('/', AllProject);
 projectCollabRoute.post('/', NewProject);
 
 // Route to get a project by its ID
-projectCollabRoute.get("/:id", ProjectbyId);
+projectCollabRoute.get('/:id', ProjectbyId);
 
 // Route to join a specific project
-projectCollabRoute.post("/:id/join", joinProject);
+projectCollabRoute.post('/:id/join', joinProject);
 
 // Export the router
-export default projectCollabRoute;       
+export default projectCollabRoute;

@@ -10,15 +10,15 @@ const skillImageStorage = new CloudinaryStorage({
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
     transformation: [
       { width: 800, height: 600, crop: 'limit' },
-      { quality: 'auto' }
-    ]
-  }
+      { quality: 'auto' },
+    ],
+  },
 });
 
 const uploadSkillImage = multer({
   storage: skillImageStorage,
   limits: {
-    fileSize: 5 * 1024 * 1024 // 5MB limit
+    fileSize: 5 * 1024 * 1024, // 5MB limit
   },
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith('image/')) {
@@ -26,7 +26,7 @@ const uploadSkillImage = multer({
     } else {
       cb(new Error('Only image files are allowed'), false);
     }
-  }
+  },
 }).single('skillImage');
 
 export default uploadSkillImage;
