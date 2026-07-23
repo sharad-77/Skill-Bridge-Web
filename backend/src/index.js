@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import cors from 'cors';
-import express from "express";
+import express from 'express';
 
 // Create an Express application
 const app = express();
@@ -14,27 +14,27 @@ const PORT = process.env.PORT;
 const ORIGIN = process.env.ORIGIN;
 
 // Import database connection and middleware
-import DBconnection from "./config/db.js";
-import authMiddleware from "./middleware/authMiddleware.js";
+import DBconnection from './config/db.js';
+import authMiddleware from './middleware/authMiddleware.js';
 
 // Establish database connection
 DBconnection();
 
 // Middleware to parse JSON bodies
 app.use(express.json());
-app.use(cors({
+app.use(
+  cors({
     origin: ORIGIN,
     credentials: true,
-}));
-
+  })
+);
 
 // Import all routes
-import authRoute from "./routes/authRoute.js";
-import findMentorRoute from "./routes/findMentorRoute.js";
-import projectCollabRoute from "./routes/projectCollabRoute.js";
-import skillExchangeRoute from "./routes/skillExchangeRoute.js";
-import userRoute from "./routes/userRoute.js";
-
+import authRoute from './routes/authRoute.js';
+import findMentorRoute from './routes/findMentorRoute.js';
+import projectCollabRoute from './routes/projectCollabRoute.js';
+import skillExchangeRoute from './routes/skillExchangeRoute.js';
+import userRoute from './routes/userRoute.js';
 
 // Define API routes
 app.use('/api/User', authMiddleware, userRoute);
@@ -45,5 +45,5 @@ app.use('/api/Authentication', authRoute);
 
 // Start the server
 app.listen(PORT, () => {
-    console.log(`Port Listing ON: ${PORT}`);
-})
+  console.log(`Port Listing ON: ${PORT}`);
+});

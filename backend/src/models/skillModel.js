@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
-const skillSchema = new mongoose.Schema({
+const skillSchema = new mongoose.Schema(
+  {
     title: { type: String, unique: true, required: true },
     category: { type: String, required: true },
     level: { type: String, required: true },
@@ -15,14 +16,19 @@ const skillSchema = new mongoose.Schema({
     knowledgeRequirement: { type: [String], required: true },
     rating: { type: Number, default: 0 },
     allReviews: {
-        type: [{
-            name: { type: String },
-            star: { type: Number, default: 0 },
-            comment: { type: String },
-        }], default: []
+      type: [
+        {
+          name: { type: String },
+          star: { type: Number, default: 0 },
+          comment: { type: String },
+        },
+      ],
+      default: [],
     },
-    createdBy: { type: mongoose.Schema.Types.ObjectId }
-}, { timestamps: true });
+    createdBy: { type: mongoose.Schema.Types.ObjectId },
+  },
+  { timestamps: true }
+);
 
 const Skill = mongoose.model('Skill', skillSchema);
 export default Skill;

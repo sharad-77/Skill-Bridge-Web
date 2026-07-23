@@ -1,5 +1,11 @@
-import express from "express";
-import { allMentorsController, AllMentorshipRequest, mentorDetails, requestForMentorship, updateMentorshipRequest } from '../controllers/mentorController.js';
+import express from 'express';
+import {
+  allMentorsController,
+  AllMentorshipRequest,
+  mentorDetails,
+  requestForMentorship,
+  updateMentorshipRequest,
+} from '../controllers/mentorController.js';
 
 // Create a new router object
 const findMentorRoute = express.Router();

@@ -1,5 +1,9 @@
-import express from "express"
-import { getUserProfile, updateUserProfile, updateAccountSettings } from '../controllers/userController.js';
+import express from 'express';
+import {
+  getUserProfile,
+  updateUserProfile,
+  updateAccountSettings,
+} from '../controllers/userController.js';
 import authMiddleware from '../middleware/authMiddleware.js';
 
 // Create a new router object

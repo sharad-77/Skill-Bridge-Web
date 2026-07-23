@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+*.min.js
+.git
+.env
+.env.local
+package-lock.json
+yarn.lock
+.next
+out
